@@ -2,12 +2,10 @@
 // swift-compiler-version: Apple Swift version 6.1.2 effective-5.10 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
 // swift-module-flags: -target arm64-apple-ios14.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -module-name PXPCheckoutSDK -package-name pxpcheckoutsdk
 // swift-module-flags-ignorable:  -interface-compiler-version 6.1.2
-import Alamofire
 import AuthenticationServices
 import Combine
 import Contacts
 import CoreGraphics
-import CorePayments
 import CoreText
 import CryptoKit
 import DeveloperToolsSupport
@@ -15,15 +13,11 @@ import Foundation
 import Foundation/*.Bundle*/
 import Foundation/*.ProcessInfo*/
 import Foundation/*.URL*/
-import KountDataCollector
 import ObjectiveC
 import PassKit
-import PayPalWebPayments
-import PaymentButtons
 import SafariServices
 import Swift
 import SwiftUI
-import Swinject
 import UIKit
 import WebKit
 import _AuthenticationServices_SwiftUI
@@ -31,7 +25,6 @@ import _Concurrency
 import _PassKit_SwiftUI
 import _StringProcessing
 import _SwiftConcurrencyShims
-import aerosync_ios_sdk
 extension PXPCheckoutSDK.CheckoutDropIn {
   public func buildContent() -> SwiftUICore.AnyView
 }
@@ -1827,7 +1820,8 @@ public class BaseCardToken : Swift.Codable {
   public var lastSuccessfulPurchaseDate: Swift.String
   public var lastSuccessfulPayoutDate: Swift.String
   public var cardScheme: PXPCheckoutSDK.TokenScheme
-  public init(cardExpiryMonth: Swift.String, cardExpiryYear: Swift.String, fundingSource: Swift.String, ownerType: Swift.String, maskedPrimaryAccountNumber: Swift.String, issuerName: Swift.String, issuerCountryCode: Swift.String, lastSuccessfulPurchaseDate: Swift.String, lastSuccessfulPayoutDate: Swift.String, cardScheme: PXPCheckoutSDK.TokenScheme)
+  public var walletType: Swift.String?
+  public init(cardExpiryMonth: Swift.String, cardExpiryYear: Swift.String, fundingSource: Swift.String, ownerType: Swift.String, maskedPrimaryAccountNumber: Swift.String, issuerName: Swift.String, issuerCountryCode: Swift.String, lastSuccessfulPurchaseDate: Swift.String, lastSuccessfulPayoutDate: Swift.String, cardScheme: PXPCheckoutSDK.TokenScheme, walletType: Swift.String? = nil)
   @objc deinit
   public func encode(to encoder: any Swift.Encoder) throws
   required public init(from decoder: any Swift.Decoder) throws
@@ -1858,7 +1852,8 @@ public struct CardOnFileComponentData {
   public let issuerCountryCode: Swift.String?
   public let lastSuccessfulPurchaseDate: Swift.String?
   public let lastSuccessfulPayoutDate: Swift.String?
-  public init(cardVerificationCode: Swift.String?, gatewayTokenId: Swift.String?, schemeTokenId: Swift.String?, cardBrand: Swift.String?, cardType: Swift.String?, maskedPrimaryAccountNumber: Swift.String?, cardExpiryMonth: Swift.String?, cardExpiryYear: Swift.String?, scheme: Swift.String?, fundingSource: Swift.String?, ownerType: Swift.String?, issuerName: Swift.String?, issuerCountryCode: Swift.String?, lastSuccessfulPurchaseDate: Swift.String?, lastSuccessfulPayoutDate: Swift.String?)
+  public let walletType: Swift.String?
+  public init(cardVerificationCode: Swift.String?, gatewayTokenId: Swift.String?, schemeTokenId: Swift.String?, cardBrand: Swift.String?, cardType: Swift.String?, maskedPrimaryAccountNumber: Swift.String?, cardExpiryMonth: Swift.String?, cardExpiryYear: Swift.String?, scheme: Swift.String?, fundingSource: Swift.String?, ownerType: Swift.String?, issuerName: Swift.String?, issuerCountryCode: Swift.String?, lastSuccessfulPurchaseDate: Swift.String?, lastSuccessfulPayoutDate: Swift.String?, walletType: Swift.String? = nil)
 }
 public struct CardTokenBuilderElements {
   public let tokenImageView: SwiftUICore.AnyView
@@ -1885,7 +1880,7 @@ public struct FilterByConfig {
 }
 @_hasMissingDesignatedInitializers public class GatewayToken : PXPCheckoutSDK.BaseCardToken {
   public var gatewayTokenId: Swift.String
-  public init(gatewayTokenId: Swift.String, cardExpiryMonth: Swift.String, cardExpiryYear: Swift.String, fundingSource: Swift.String, ownerType: Swift.String, maskedPrimaryAccountNumber: Swift.String, issuerName: Swift.String, issuerCountryCode: Swift.String, lastSuccessfulPurchaseDate: Swift.String, lastSuccessfulPayoutDate: Swift.String, cardScheme: PXPCheckoutSDK.TokenScheme)
+  public init(gatewayTokenId: Swift.String, cardExpiryMonth: Swift.String, cardExpiryYear: Swift.String, fundingSource: Swift.String, ownerType: Swift.String, maskedPrimaryAccountNumber: Swift.String, issuerName: Swift.String, issuerCountryCode: Swift.String, lastSuccessfulPurchaseDate: Swift.String, lastSuccessfulPayoutDate: Swift.String, cardScheme: PXPCheckoutSDK.TokenScheme, walletType: Swift.String? = nil)
   override public func encode(to encoder: any Swift.Encoder) throws
   @objc deinit
 }
@@ -1919,7 +1914,7 @@ public struct OrderByConfig {
   public var status: Swift.String
   public var cardArtUri: Swift.String
   public var schemeTokenProvider: PXPCheckoutSDK.TokenScheme
-  public init(schemeTokenId: Swift.String, status: Swift.String, cardArtUri: Swift.String, schemeTokenProvider: PXPCheckoutSDK.TokenScheme, cardExpiryMonth: Swift.String, cardExpiryYear: Swift.String, fundingSource: Swift.String, ownerType: Swift.String, maskedPrimaryAccountNumber: Swift.String, issuerName: Swift.String, issuerCountryCode: Swift.String, lastSuccessfulPurchaseDate: Swift.String, lastSuccessfulPayoutDate: Swift.String, cardScheme: PXPCheckoutSDK.TokenScheme)
+  public init(schemeTokenId: Swift.String, status: Swift.String, cardArtUri: Swift.String, schemeTokenProvider: PXPCheckoutSDK.TokenScheme, cardExpiryMonth: Swift.String, cardExpiryYear: Swift.String, fundingSource: Swift.String, ownerType: Swift.String, maskedPrimaryAccountNumber: Swift.String, issuerName: Swift.String, issuerCountryCode: Swift.String, lastSuccessfulPurchaseDate: Swift.String, lastSuccessfulPayoutDate: Swift.String, cardScheme: PXPCheckoutSDK.TokenScheme, walletType: Swift.String? = nil)
   override public func encode(to encoder: any Swift.Encoder) throws
   @objc deinit
 }
@@ -2261,6 +2256,7 @@ public class ClickOnceComponentResource : PXPCheckoutSDK.BaseComponentResource {
   public var cardBrandImages: PXPCheckoutSDK.CardBrandImages?
   public var isCvcRequired: Swift.Bool?
   public var cvcComponentConfig: PXPCheckoutSDK.CardCvcComponentConfig?
+  public var showOnlyCvc: Swift.Bool?
   public var hideCardBrandLogo: Swift.Bool?
   public var styles: PXPCheckoutSDK.ClickOnceStandaloneStyles?
   public var inputStyles: PXPCheckoutSDK.FieldInputStyle?
@@ -2287,6 +2283,7 @@ public class ClickOnceComponentResource : PXPCheckoutSDK.BaseComponentResource {
   public var onRetrieveTokensFailed: ((PXPCheckoutSDK.ClickOnceRetrieveTokensError) -> Swift.Void)?
   public var onRetrieveTokensSuccess: ((PXPCheckoutSDK.ClickOnceRetrieveTokensSuccess) -> Swift.Void)?
   public var onValidationError: ((PXPCheckoutSDK.BaseSdkException) -> Swift.Void)?
+  public var onError: ((PXPCheckoutSDK.BaseSdkException) -> Swift.Void)?
   required public init()
   @objc deinit
 }
@@ -2323,6 +2320,9 @@ public struct ClickOnceTokenSelectItemStyles {
   public let expiredBackgroundColor: SwiftUICore.Color?
   public let expiredBorderColor: SwiftUICore.Color?
   public init(backgroundColor: SwiftUICore.Color? = nil, borderColor: SwiftUICore.Color? = nil, borderRadius: CoreFoundation.CGFloat? = nil, padding: CoreFoundation.CGFloat? = nil, selectedBackgroundColor: SwiftUICore.Color? = nil, selectedBorderColor: SwiftUICore.Color? = nil, selectedShadowColor: SwiftUICore.Color? = nil, expiredBackgroundColor: SwiftUICore.Color? = nil, expiredBorderColor: SwiftUICore.Color? = nil)
+}
+@objc @_hasMissingDesignatedInitializers public class ClickOnceCvcComponentException : PXPCheckoutSDK.BaseSdkException, @unchecked Swift.Sendable {
+  @objc deinit
 }
 @objc @_hasMissingDesignatedInitializers public class InvalidExpiryMonthException : PXPCheckoutSDK.BaseSdkException, @unchecked Swift.Sendable {
   @objc deinit
@@ -3808,6 +3808,54 @@ extension PXPCheckoutSDK.PazeMessage {
     public typealias Body = @_opaqueReturnTypeOf("$s14PXPCheckoutSDK11PazeMessageC4ViewV4bodyQrvp", 0) __
   }
 }
+@_hasMissingDesignatedInitializers public class PazeConsentComponent : PXPCheckoutSDK.CheckboxComponent<PXPCheckoutSDK.PazeConsentComponentConfig, PXPCheckoutSDK.CheckboxComponentResource> {
+  @objc deinit
+}
+@_inheritsConvenienceInitializers public class PazeConsentComponentConfig : PXPCheckoutSDK.CheckboxComponentConfig {
+  override public init(label: Swift.String? = nil, styles: PXPCheckoutSDK.CheckboxComponentStyles? = nil, checked: Swift.Bool = false)
+  required public init()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers public class PazeOnFileComponent : PXPCheckoutSDK.BaseCheckoutComponent<PXPCheckoutSDK.PazeOnFileComponentConfig, PXPCheckoutSDK.PazeOnFileComponentResource> {
+  override public func buildView() -> SwiftUICore.AnyView
+  @objc deinit
+}
+@_inheritsConvenienceInitializers public class PazeOnFileComponentConfig : PXPCheckoutSDK.BaseComponentConfig {
+  public var onPreDecryption: (() async -> Swift.Bool)?
+  public var onPostDecryption: ((PXPCheckoutSDK.PazeDecryptTokenResponseSuccess) async -> Swift.Void)?
+  public var onPreAuthorisation: (() async -> Swift.Bool)?
+  public var onPostAuthorisation: ((PXPCheckoutSDK.PazePostAuthorisationData) async -> Swift.Void)?
+  public var onSubmitError: ((PXPCheckoutSDK.BaseSubmitResult) async -> Swift.Void)?
+  public var onError: ((PXPCheckoutSDK.BaseSdkException) -> Swift.Void)?
+  required public init()
+  @objc deinit
+}
+public class PazeOnFileComponentResource : PXPCheckoutSDK.BaseComponentResource {
+  final public let loadingAriaLabel: Swift.String
+  final public let titleLabel: Swift.String
+  final public let lastUsedCardLabel: Swift.String
+  final public let changeCardButtonText: Swift.String
+  final public let payButtonVerb: Swift.String
+  final public let emptyTokensMessage: Swift.String
+  final public let changeCardButtonAriaLabel: Swift.String
+  final public let payButtonAriaLabel: Swift.String
+  final public let validThruText: Swift.String
+  final public let expiredText: Swift.String
+  final public let deleteCardButtonAriaLabel: Swift.String
+  final public let cardMenuAriaLabel: Swift.String
+  final public let groupAriaLabel: Swift.String
+  public init(loadingAriaLabel: Swift.String, titleLabel: Swift.String, lastUsedCardLabel: Swift.String, changeCardButtonText: Swift.String, payButtonVerb: Swift.String, emptyTokensMessage: Swift.String, changeCardButtonAriaLabel: Swift.String, payButtonAriaLabel: Swift.String, validThruText: Swift.String, expiredText: Swift.String, deleteCardButtonAriaLabel: Swift.String, cardMenuAriaLabel: Swift.String, groupAriaLabel: Swift.String)
+  @objc deinit
+}
+public struct PazePostAuthorisationData : Swift.Sendable {
+  public let merchantTransactionId: Swift.String
+  public let systemTransactionId: Swift.String
+  public let networkToken: Swift.String
+  public let providerResponseCode: Swift.String?
+  public let state: Swift.String?
+  public let stateDataCode: Swift.String?
+  public init(merchantTransactionId: Swift.String, systemTransactionId: Swift.String, networkToken: Swift.String, providerResponseCode: Swift.String? = nil, state: Swift.String? = nil, stateDataCode: Swift.String? = nil)
+}
 @_hasMissingDesignatedInitializers public class PostcodeComponent : PXPCheckoutSDK.FieldComponent<PXPCheckoutSDK.PostcodeComponentConfig, PXPCheckoutSDK.FieldComponentResource<PXPCheckoutSDK.PostcodeValidationResource>, PXPCheckoutSDK.PostcodeValidationResource> {
   override public func onBeforeChange(_ value: Swift.String) -> Swift.String
   public func setOnChange(_ onChange: @escaping () -> Swift.Void)
@@ -4373,6 +4421,8 @@ public enum ComponentType : Swift.String, Swift.CaseIterable {
   case applePayButton
   case applePayConsent
   case pazeButton
+  case pazeConsent
+  case pazeOnFile
   public init?(rawValue: Swift.String)
   public typealias AllCases = [PXPCheckoutSDK.ComponentType]
   public typealias RawValue = Swift.String
@@ -5083,6 +5133,78 @@ public struct ErrorResponse : Swift.Codable {
   override final public func encode(to encoder: any Swift.Encoder) throws
   @objc deinit
 }
+@_hasMissingDesignatedInitializers public class DeletePazeOnFileTokenResponse {
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class DeletePazeOnFileTokenResponseSuccess : PXPCheckoutSDK.DeletePazeOnFileTokenResponse, @unchecked Swift.Sendable {
+  final public let statusCode: Swift.Int
+  public init(statusCode: Swift.Int)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class DeletePazeOnFileTokenResponseFailed : PXPCheckoutSDK.DeletePazeOnFileTokenResponse, Swift.Codable, @unchecked Swift.Sendable {
+  final public let statusCode: Swift.Int
+  final public let correlationId: Swift.String
+  final public let details: [Swift.String?]
+  final public let errorCode: Swift.String
+  final public let errorReason: Swift.String
+  public init(statusCode: Swift.Int, correlationId: Swift.String, details: [Swift.String?], errorCode: Swift.String, errorReason: Swift.String)
+  @objc deinit
+  final public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PazeOnFileInstrument : Swift.Codable, Swift.Equatable, Swift.Sendable {
+  public let pazeOnFileId: Swift.String
+  public var status: Swift.String?
+  public let maskedPrimaryAccountNumber: Swift.String
+  public let cardExpiryMonth: Swift.String
+  public let cardExpiryYear: Swift.String
+  public let cardScheme: Swift.String?
+  public let bankName: Swift.String?
+  public let cardArtUri: Swift.String?
+  public let lastSuccessfulPurchaseDate: Swift.String?
+  public init(pazeOnFileId: Swift.String, status: Swift.String? = nil, maskedPrimaryAccountNumber: Swift.String, cardExpiryMonth: Swift.String, cardExpiryYear: Swift.String, cardScheme: Swift.String? = nil, bankName: Swift.String? = nil, cardArtUri: Swift.String? = nil, lastSuccessfulPurchaseDate: Swift.String? = nil)
+  public static func == (a: PXPCheckoutSDK.PazeOnFileInstrument, b: PXPCheckoutSDK.PazeOnFileInstrument) -> Swift.Bool
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+@_hasMissingDesignatedInitializers public class PazeOnFileLastUsedResponse {
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class PazeOnFileLastUsedResponseSuccess : PXPCheckoutSDK.PazeOnFileLastUsedResponse, @unchecked Swift.Sendable {
+  final public let statusCode: Swift.Int
+  public init(statusCode: Swift.Int)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class PazeOnFileLastUsedResponseFailed : PXPCheckoutSDK.PazeOnFileLastUsedResponse, Swift.Codable, @unchecked Swift.Sendable {
+  final public let statusCode: Swift.Int
+  final public let correlationId: Swift.String
+  final public let details: [Swift.String?]
+  final public let errorCode: Swift.String
+  final public let errorReason: Swift.String
+  public init(statusCode: Swift.Int, correlationId: Swift.String, details: [Swift.String?], errorCode: Swift.String, errorReason: Swift.String)
+  @objc deinit
+  final public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+@_hasMissingDesignatedInitializers public class RetrievePazeOnFileTokensResponse {
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class RetrievePazeOnFileTokensResponseSuccess : PXPCheckoutSDK.RetrievePazeOnFileTokensResponse, @unchecked Swift.Sendable {
+  final public let instruments: [PXPCheckoutSDK.PazeOnFileInstrument]
+  public init(instruments: [PXPCheckoutSDK.PazeOnFileInstrument])
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class RetrievePazeOnFileTokensResponseFailed : PXPCheckoutSDK.RetrievePazeOnFileTokensResponse, Swift.Codable, @unchecked Swift.Sendable {
+  final public let statusCode: Swift.Int
+  final public let correlationId: Swift.String
+  final public let details: [Swift.String?]
+  final public let errorCode: Swift.String
+  final public let errorReason: Swift.String
+  public init(statusCode: Swift.Int, correlationId: Swift.String, details: [Swift.String?], errorCode: Swift.String, errorReason: Swift.String)
+  @objc deinit
+  final public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
 @_hasMissingDesignatedInitializers public class CardTokenizationResult : Swift.Codable {
   @objc deinit
   public func encode(to encoder: any Swift.Encoder) throws
@@ -5170,7 +5292,8 @@ public class BaseCardTokenResponse {
   final public let lastSuccessfulPurchaseDate: Swift.String?
   final public let lastSuccessfulPayoutDate: Swift.String?
   final public let scheme: Swift.String
-  public init(cardExpiryMonth: Swift.String, cardExpiryYear: Swift.String, fundingSource: Swift.String, ownerType: Swift.String, maskedPrimaryAccountNumber: Swift.String, issuerName: Swift.String? = nil, issuerCountryCode: Swift.String? = nil, lastSuccessfulPurchaseDate: Swift.String? = nil, lastSuccessfulPayoutDate: Swift.String? = nil, scheme: Swift.String)
+  final public let walletType: Swift.String?
+  public init(cardExpiryMonth: Swift.String, cardExpiryYear: Swift.String, fundingSource: Swift.String, ownerType: Swift.String, maskedPrimaryAccountNumber: Swift.String, issuerName: Swift.String? = nil, issuerCountryCode: Swift.String? = nil, lastSuccessfulPurchaseDate: Swift.String? = nil, lastSuccessfulPayoutDate: Swift.String? = nil, scheme: Swift.String, walletType: Swift.String? = nil)
   @objc deinit
 }
 final public class GatewayTokenResponse : PXPCheckoutSDK.BaseCardTokenResponse, Swift.Codable {
@@ -5267,9 +5390,10 @@ public struct CardFundingData : Swift.Codable {
   public let schemeTokenId: Swift.String?
   public let tokenizedCardNumber: Swift.String?
   public let cardVerificationCode: Swift.String?
-  public init(gatewayTokenId: Swift.String? = nil, schemeTokenId: Swift.String? = nil, tokenizedCardNumber: Swift.String? = nil, cardVerificationCode: Swift.String? = nil)
-  public func encode(to encoder: any Swift.Encoder) throws
+  public let walletType: Swift.String?
+  public init(gatewayTokenId: Swift.String? = nil, schemeTokenId: Swift.String? = nil, tokenizedCardNumber: Swift.String? = nil, cardVerificationCode: Swift.String? = nil, walletType: Swift.String? = nil)
   public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
 }
 public struct PayPalFundingData : Swift.Codable {
   public let payeeEmailAddress: Swift.String?
@@ -5647,6 +5771,7 @@ public protocol Localisation {
   var cardConsentLabel: Swift.String? { get }
   var applePayConsentLabel: Swift.String? { get }
   var paypalConsentLabel: Swift.String? { get }
+  var pazeOnFileConsentLabel: Swift.String? { get }
   var submitText: Swift.String? { get }
   var withdrawText: Swift.String? { get }
   var prefillBillingAddressLabel: Swift.String? { get }
@@ -5664,6 +5789,7 @@ public protocol Localisation {
   var paypalLoginButtonAccessibilityHint: Swift.String? { get }
   var paypalButtonVaultingIncompleteWarningMessage: Swift.String? { get }
   var aeropay: (any PXPCheckoutSDK.AeropayLocalisation)? { get }
+  var pazeOnFile: (any PXPCheckoutSDK.PazeOnFileLocalisation)? { get }
   var aeropayButtonLabel: Swift.String? { get }
   var aeropayButtonDescription: Swift.String? { get }
   var aeropayPopupTitle: Swift.String? { get }
@@ -5780,6 +5906,7 @@ public struct DefaultLocalisation : PXPCheckoutSDK.Localisation {
   public let cardConsentLabel: Swift.String?
   public let applePayConsentLabel: Swift.String?
   public let paypalConsentLabel: Swift.String?
+  public let pazeOnFileConsentLabel: Swift.String?
   public let submitText: Swift.String?
   public let withdrawText: Swift.String?
   public let prefillBillingAddressLabel: Swift.String?
@@ -5797,6 +5924,7 @@ public struct DefaultLocalisation : PXPCheckoutSDK.Localisation {
   public let paypalLoginButtonAccessibilityHint: Swift.String?
   public let paypalButtonVaultingIncompleteWarningMessage: Swift.String?
   public let aeropay: (any PXPCheckoutSDK.AeropayLocalisation)?
+  public let pazeOnFile: (any PXPCheckoutSDK.PazeOnFileLocalisation)?
   public let aeropayButtonLabel: Swift.String?
   public let aeropayButtonDescription: Swift.String?
   public let aeropayPopupTitle: Swift.String?
@@ -5909,6 +6037,15 @@ public struct DefaultLocalisation : PXPCheckoutSDK.Localisation {
   public let checkoutDropInA11yPaymentFailed: Swift.String?
   public let checkoutDropInA11yLoadingPaymentMethod: Swift.String?
   public init()
+}
+public protocol PazeOnFileLocalisation {
+  var loadingAriaLabel: Swift.String? { get }
+  var lastUsedCardLabel: Swift.String? { get }
+  var changeCardButtonText: Swift.String? { get }
+  var payButtonVerb: Swift.String? { get }
+  var emptyTokensMessage: Swift.String? { get }
+  var cardMenuAriaLabel: Swift.String? { get }
+  var groupAriaLabel: Swift.String? { get }
 }
 public protocol AeropayLocalisation {
   var payByBankButton: (any PXPCheckoutSDK.AeropayPayByBankButtonLocalisation)? { get }
@@ -6031,6 +6168,7 @@ public protocol BaseResource {
   var cardConsentLabel: Swift.String { get }
   var applePayConsentLabel: Swift.String { get }
   var paypalConsentLabel: Swift.String { get }
+  var pazeOnFileConsentLabel: Swift.String { get }
   var cardOnFile: any PXPCheckoutSDK.CardOnFileResource { get }
   var clickOnce: any PXPCheckoutSDK.ClickOnceResource { get }
   var countrySelection: any PXPCheckoutSDK.CountrySelectionResource { get }
@@ -6046,6 +6184,7 @@ public protocol BaseResource {
   var aeropayButton: any PXPCheckoutSDK.AeropayButtonResource { get }
   var aeropay: any PXPCheckoutSDK.AeropayResource { get }
   var pazeButton: any PXPCheckoutSDK.PazeButtonResource { get }
+  var pazeOnFile: any PXPCheckoutSDK.PazeOnFileResource { get }
   var dynamicCardImage: any PXPCheckoutSDK.DynamicCardImageResource { get }
   var checkoutDropIn: any PXPCheckoutSDK.CheckoutDropInResource { get }
 }
@@ -6366,6 +6505,15 @@ public protocol PazeButtonResource {
   var merchantValidationRejectedReason: Swift.String { get }
   var loadingAccessibilityLabelFormat: Swift.String { get }
   var loadingAccessibilityHint: Swift.String { get }
+}
+public protocol PazeOnFileResource {
+  var loadingAriaLabel: Swift.String { get }
+  var lastUsedCardLabel: Swift.String { get }
+  var changeCardButtonText: Swift.String { get }
+  var payButtonVerb: Swift.String { get }
+  var emptyTokensMessage: Swift.String { get }
+  var cardMenuAriaLabel: Swift.String { get }
+  var groupAriaLabel: Swift.String { get }
 }
 public protocol DynamicCardImageResource {
   var defaultBankNameText: Swift.String { get }

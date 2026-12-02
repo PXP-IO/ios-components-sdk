@@ -4,41 +4,45 @@
 <dict>
 	<key>files</key>
 	<dict>
+		<key>Assets.car</key>
+		<data>
+		DbdbT1eBbJiGqwV1IA+eUccnx+k=
+		</data>
 		<key>Info.plist</key>
 		<data>
 		ZMx4Nt0Hj+bP1LIl0v2IpA7jdh8=
 		</data>
 		<key>Modules/PXPCheckoutSDK.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo</key>
 		<data>
-		3PETapVdBpY7re6LrioQyvbvsg0=
+		3/jc8xd3+I9hBmcf+VQve/6MWCA=
 		</data>
 		<key>Modules/PXPCheckoutSDK.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
-		ZZA8ebRx+ySw8SXyyXLfJpjeoEc=
+		xtS42Bd8EPrikKAbWUIFOcJvSg8=
 		</data>
 		<key>Modules/PXPCheckoutSDK.swiftmodule/arm64-apple-ios.package.swiftinterface</key>
 		<data>
-		Efo+9H/oqumELM74ar0P2Enh8eU=
+		QcOAFYcwsnS5MbnvVtYKEQYwm4U=
 		</data>
 		<key>Modules/PXPCheckoutSDK.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<data>
-		Efo+9H/oqumELM74ar0P2Enh8eU=
+		QcOAFYcwsnS5MbnvVtYKEQYwm4U=
 		</data>
 		<key>Modules/PXPCheckoutSDK.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
-		LtiH7R4eUI50R2uTqTwkFROP9Uk=
+		h5q0WfrsMebBq6grlYBq0szpXOs=
 		</data>
 		<key>Modules/PXPCheckoutSDK.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		Efo+9H/oqumELM74ar0P2Enh8eU=
+		QcOAFYcwsnS5MbnvVtYKEQYwm4U=
 		</data>
 		<key>Modules/PXPCheckoutSDK.swiftmodule/arm64-apple-ios.swiftmodule</key>
 		<data>
-		NpuRPbRwWKbSTQr4rBr7afOAsW4=
+		KtYYEZv5Z4IIyLpRZ5l3mhH4E1Q=
 		</data>
 		<key>PXPCheckoutSDK_PXPCheckoutSDK.bundle/Assets.car</key>
 		<data>
-		UMACXIQ8v8wTzVVwQDAHCpTmwJk=
+		BWvRddm0GNYGaaaZfFs8oPiw3Tk=
 		</data>
 		<key>PXPCheckoutSDK_PXPCheckoutSDK.bundle/Config/sdk-config-template.json</key>
 		<data>
@@ -72,63 +76,74 @@
 		<data>
 		BmkeED1NPOHxEI2bfSElS3FKQfg=
 		</data>
+		<key>PayPalOpen-Regular.otf</key>
+		<data>
+		dcV6GAIoKTaKakAshiG3N2mamHY=
+		</data>
 	</dict>
 	<key>files2</key>
 	<dict>
+		<key>Assets.car</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Zd/NUd7zQdJ7XfRE1GotO9bxnR++p3s2EIGQhY7Wy40=
+			</data>
+		</dict>
 		<key>Modules/PXPCheckoutSDK.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			WhbqpdyHVR2AV7ENMG8V0+hG3rZ7GJOTG45tyA6GRbg=
+			1jkvH7M9zeJUuj6adTcCpbv+cBeiTEK0GmPuDodZOig=
 			</data>
 		</dict>
 		<key>Modules/PXPCheckoutSDK.swiftmodule/arm64-apple-ios.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ehrmgde+59mnhVkd3fGis8znKRLcqy7+DP/hoedEHoM=
+			W7Wut8vbBzVJ6HLtmn7wab/4NCHH1GSO9z3lJpUkjA0=
 			</data>
 		</dict>
 		<key>Modules/PXPCheckoutSDK.swiftmodule/arm64-apple-ios.package.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			4PiE6Rj0y2XOVhEVPOsDIXOIdTAlgeOhKNkU7kce5Gs=
+			NNE3RDx1VxnZhWxTumoQLNDtkrEv3uAP3vt3QWEgi0s=
 			</data>
 		</dict>
 		<key>Modules/PXPCheckoutSDK.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			4PiE6Rj0y2XOVhEVPOsDIXOIdTAlgeOhKNkU7kce5Gs=
+			NNE3RDx1VxnZhWxTumoQLNDtkrEv3uAP3vt3QWEgi0s=
 			</data>
 		</dict>
 		<key>Modules/PXPCheckoutSDK.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			a2KmEEM+9iGBt4yVrUSyUMyxmRfFnM21pSW73MvXgts=
+			BPgVIzAjQkhtmnJBH/O8Uq5DYW5qbYeCfgf6d/zgkOI=
 			</data>
 		</dict>
 		<key>Modules/PXPCheckoutSDK.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			4PiE6Rj0y2XOVhEVPOsDIXOIdTAlgeOhKNkU7kce5Gs=
+			NNE3RDx1VxnZhWxTumoQLNDtkrEv3uAP3vt3QWEgi0s=
 			</data>
 		</dict>
 		<key>Modules/PXPCheckoutSDK.swiftmodule/arm64-apple-ios.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			GNxBrv2FkyP62wQSqE8w+RlJfgNTrPKA0CbE9X2bmBU=
+			7oIAclHPoRPzfmFro4jDQxCnD0e3gC1H7qgk1bDduxM=
 			</data>
 		</dict>
 		<key>PXPCheckoutSDK_PXPCheckoutSDK.bundle/Assets.car</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			2zWpCyUQP4S73g8XiJq3Fep1s+Gv1NOyDKwXjxYIink=
+			QwDnyFMRKCkpGP2MACzV5FvLVt5viihcmtoMTIM3ep0=
 			</data>
 		</dict>
 		<key>PXPCheckoutSDK_PXPCheckoutSDK.bundle/Config/sdk-config-template.json</key>
@@ -185,6 +200,13 @@
 			<key>hash2</key>
 			<data>
 			VqRSM9KfEbTfuG0kjpIZOdEVd4+HMl566MwQg4PWZk0=
+			</data>
+		</dict>
+		<key>PayPalOpen-Regular.otf</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DX7bcXUOS83JEEK3om+HX2t5atHHhn8oZqaiNW6G4cw=
 			</data>
 		</dict>
 	</dict>
